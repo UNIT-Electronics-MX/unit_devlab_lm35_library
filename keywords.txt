@@ -1,0 +1,33 @@
+#######################################
+# Syntax Coloring Map For DevLab_LM35
+#######################################
+
+#######################################
+# Datatypes (KEYWORD1)
+#######################################
+
+DevLab_LM35	KEYWORD1
+
+#######################################
+# Methods and Functions (KEYWORD2)
+#######################################
+
+begin	KEYWORD2
+beginRecovered	KEYWORD2
+readCentiCelsius	KEYWORD2
+readCelsius	KEYWORD2
+readMilliVolts	KEYWORD2
+readRaw	KEYWORD2
+busReady	KEYWORD2
+isConnected	KEYWORD2
+deviceInfo	KEYWORD2
+printInfo	KEYWORD2
+protocol	KEYWORD2
+bus	KEYWORD2
+
+#######################################
+# Constants (LITERAL1)
+#######################################
+
+DEFAULT_ADDRESS	LITERAL1
+DEVICE_ID	LITERAL1
