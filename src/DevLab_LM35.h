@@ -12,7 +12,7 @@ class DevLab_LM35
 public:
     /* Factory I2C address (STARTUP_I2C_ADDRESS) and DDP Device ID of the
      * LM35 module. DevLabDDP does not define a constant for it yet. */
-    static constexpr uint8_t DEFAULT_ADDRESS = 0x32U;
+    static constexpr uint8_t DEFAULT_ADDRESS = 0x33U;
     static constexpr uint16_t DEVICE_ID = 0x0113U;
 
     explicit DevLab_LM35(TwoWire &wire = Wire, uint8_t address = DEFAULT_ADDRESS, uint32_t clock = 400000UL)
