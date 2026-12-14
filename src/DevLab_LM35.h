@@ -33,6 +33,27 @@ public:
     /* Averaged 12-bit ADC count, 0..4095. */
     bool readRaw(uint16_t &raw);
 
+    /* Switch to the module at another address, on the bus already
+     * started. It does not change the module. */
+    bool connect(uint8_t address);
+
+    /* Writes the addresses of the modules on the bus into list and
+     * returns how many it found (at most maxCount). */
+    uint8_t findDevices(uint8_t *list, uint8_t maxCount);
+    /* Connects to the module even if its address was changed: tries the current
+     * address first and otherwise searches the bus. Returns false when no
+     * module, or more than one, is found. */
+    bool locate();
+
+    /* I2C address, stored in the module's flash. Changing it or restoring the
+     * factory one restarts the module. Both fail if another device already
+     * answers at the destination address. */
+    bool changeAddress(uint8_t newAddress);
+    bool readAddress(uint8_t &reportedAddress);
+    bool usingStoredAddress(bool &stored);
+    bool resetFactoryAddress();
+    bool restart();
+
     bool busReady() const { return _busReady; }
     bool isConnected() const { return _verified; }
     uint8_t address() const { return _address; }
@@ -43,6 +64,8 @@ public:
     DevLab_I2C_Orchestrator &bus() { return _bus; }
 
 private:
+    bool verifyAfterRestart();
+
     bool readWord(uint8_t command, uint16_t &word);
 
     DevLab_I2C_Orchestrator _bus;

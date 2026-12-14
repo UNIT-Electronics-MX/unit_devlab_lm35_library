@@ -31,3 +31,11 @@ bus	KEYWORD2
 
 DEFAULT_ADDRESS	LITERAL1
 DEVICE_ID	LITERAL1
+connect	KEYWORD2
+findDevices	KEYWORD2
+locate	KEYWORD2
+readAddress	KEYWORD2
+usingStoredAddress	KEYWORD2
+changeAddress	KEYWORD2
+resetFactoryAddress	KEYWORD2
+restart	KEYWORD2
